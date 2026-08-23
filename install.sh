@@ -8,6 +8,10 @@ if ! command -v go >/dev/null 2>&1 && [[ -x /opt/homebrew/bin/go ]]; then
 	export PATH="/opt/homebrew/bin:$PATH"
 fi
 
+# Allow go.mod's `go 1.25.1` directive to auto-download a newer toolchain.
+# Defaults to "local" on some setups, which would fail the build.
+export GOTOOLCHAIN="${GOTOOLCHAIN:-auto}"
+
 go build -o bin/tracker-server ./cmd/tracker-server
 
 go build -o bin/tracker-mcp ./cmd/tracker-mcp

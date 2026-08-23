@@ -62,6 +62,11 @@ class AgentTrackerServer < Formula
 end
 EOF
 
+# Homebrew 6+ refuses to load formulae from untrusted taps.
+if command -v brew >/dev/null 2>&1; then
+  brew trust agenttracker/agent-tracker >/dev/null 2>&1 || true
+fi
+
 if brew list --formula agent-tracker-server >/dev/null 2>&1; then
   brew reinstall --formula "$FORMULA_PATH" >/dev/null
 else
