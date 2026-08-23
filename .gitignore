@@ -1,0 +1,12 @@
+# Build artifacts
+bin/
+.build/
+
+# Runtime data
+run/
+
+# Generated brew formula (created by scripts/install_brew_service.sh)
+.brew/
+
+# OS noise
+.DS_Store
