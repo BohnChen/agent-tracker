@@ -198,6 +198,21 @@ agent <start|restore|list|destroy|close|init|config|setup|tmux|tracker|goal|brow
 | `Alt+m` | 跳到最近完成通知的 pane |
 | `Alt+w` | 监视某个 pane 的 agent 运行 |
 
+### opencode 自动汇报集成
+
+让 opencode 在 tmux 里**自动**向 agent-tracker 汇报回合（开始 → `running` / `⏳`，结束 → 通知）：
+
+```bash
+~/.config/agent-tracker/opencode/install.sh
+```
+
+脚本会：
+1. 把 `opencode/plugins/tracker-notify.ts` 拷到 `~/.config/opencode/plugins/`（opencode 启动时自动加载）
+2. 把 `opencode/notify.py` 拷到 `~/.config/codex/notify.py`（macOS 通知 + 点击跳回 tmux pane）
+3. 在 `~/.zshrc` 追加 `export OP_TRACKER_NOTIFY=1`（插件开关，配合 `TMUX_PANE` 检测，非 tmux 环境自动禁用）
+
+> 前提：`terminal-notifier`（`brew install terminal-notifier`）与 `tracker-client`（`./install.sh` 已编译）。装完**重启 opencode** 生效。插件调试日志在 `/tmp/tracker-notify-debug.log`。
+
 ### Palette 快捷键（`Alt-R` 目标/线程视图）
 
 | 按键 | 功能 |
