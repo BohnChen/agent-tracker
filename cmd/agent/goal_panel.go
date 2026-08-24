@@ -1028,13 +1028,26 @@ func (m *goalPanelModel) updatePicker(key string) (tea.Model, tea.Cmd) {
 	case "esc":
 		m.mode = goalModeList
 		return m, nil
-	case "u", "up":
+	case "up":
 		if len(items) > 0 {
 			m.pickerCursor = clampInt(m.pickerCursor-1, 0, len(items)-1)
 		}
-	case "e", "down":
+	case "down":
 		if len(items) > 0 {
 			m.pickerCursor = clampInt(m.pickerCursor+1, 0, len(items)-1)
+		}
+	case "u", "e":
+		if len(m.pickerFilter) == 0 {
+			if len(items) > 0 {
+				if key == "u" {
+					m.pickerCursor = clampInt(m.pickerCursor-1, 0, len(items)-1)
+				} else {
+					m.pickerCursor = clampInt(m.pickerCursor+1, 0, len(items)-1)
+				}
+			}
+		} else {
+			applyPaletteInputKey(key, &m.pickerFilter, &m.inputCursor, false)
+			m.pickerCursor = clampInt(m.pickerCursor, 0, maxInt(0, len(m.filteredPickerItems())-1))
 		}
 	case "enter":
 		switch m.mode {
