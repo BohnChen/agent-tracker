@@ -14,6 +14,8 @@ export GOTOOLCHAIN="${GOTOOLCHAIN:-auto}"
 
 go build -o bin/tracker-server ./cmd/tracker-server
 
+go build -o bin/tracker-client ./cmd/tracker-client
+
 go build -o bin/tracker-mcp ./cmd/tracker-mcp
 
 go build -o bin/agent ./cmd/agent
